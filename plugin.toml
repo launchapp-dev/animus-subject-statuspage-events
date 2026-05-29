@@ -1,0 +1,44 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-statuspage-events"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "Atlassian Statuspage public events subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-statuspage-events"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "statuspage.event/list",
+  "statuspage.event/get",
+  "statuspage.event/schema",
+  "health/check",
+]
+subject_kinds = ["statuspage.event"]
+
+[[env]]
+key = "STATUSPAGE_BASE_URL"
+description = "Public Statuspage base URL, for example https://www.githubstatus.com."
+required = true
+
+[[env]]
+key = "STATUSPAGE_INCLUDE"
+description = "Optional event set: all, incidents, unresolved, scheduled, upcoming, or active. Defaults to all."
+required = false
+
+[[env]]
+key = "STATUSPAGE_QUERY"
+description = "Optional local text query applied to status page events."
+required = false
+
+[[env]]
+key = "STATUSPAGE_LIMIT"
+description = "Optional maximum event count from 1 to 100. Defaults to 50."
+required = false
